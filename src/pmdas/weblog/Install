@@ -376,7 +376,7 @@ else
 			echo "Would you like to replace your existing configuration file with"
 			$PCP_ECHO_PROG $PCP_ECHO_N "the generated file [n] ""$PCP_ECHO_C"
 			read ans
-			if [ "X$ans" != "Xn" -a "X$and" != "XN" -a "X$ans" != X ]
+			if [ "X$ans" != "Xn" -a "X$ans" != "XN" -a "X$ans" != X ]
 			then
 			    cp $__tmp.conf $configFile
 			fi
@@ -491,7 +491,7 @@ else
 	then
 	    $PCP_ECHO_PROG $PCP_ECHO_N "Do you wish to quit the installation to add new regular expressions [y]: ""$PCP_ECHO_C"
 	    read ans
-	    if [ "$Xans" = "Xy" -o "X$ans" = "XY" -o "X$ans" = X ]
+	    if [ "X$ans" = "Xy" -o "X$ans" = "XY" -o "X$ans" = X ]
 	    then
 		echo "Edit $configFile and then rerun this Install script."
 		status=1
