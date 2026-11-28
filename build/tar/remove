@@ -21,12 +21,14 @@ fi
 #
 RM="echo + rm"
 RMDIR="echo + rmdir"
+SYSRC="echo + sysrc"
 WARN="echo Warning:"
 
 # do the work
 #
 RM=rm
 RMDIR=rmdir
+SYSRC=sysrc
 
 for svc in pmproxy pmie pmcd pmlogger pcp
 do
@@ -45,9 +47,6 @@ do
 	    $SYSRC ${svc}_enable=NO
 	    $PCP_RC_DIR/$svc stop
 	fi
-    fi
-done
-
     fi
 done
 
