@@ -4096,7 +4096,7 @@ series_round_pmAtomValue(int type, pmAtomValue *val)
 	val->f = roundf(val->f);
 	break;
     case PM_TYPE_DOUBLE:
-	val->d = round(val->f);
+	val->d = round(val->d);
 	break;
     default:
 	/* Unsupported type */
