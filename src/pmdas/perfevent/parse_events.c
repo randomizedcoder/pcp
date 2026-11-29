@@ -811,7 +811,7 @@ static int fetch_pmu_type(char *type_path, struct pmu *pmu)
     char *buf;
     int ret;
 
-    buf = calloc(1, sizeof(BUF_SIZE));
+    buf = calloc(BUF_SIZE, sizeof(*buf));
     if (!buf)
         return -1;
 
