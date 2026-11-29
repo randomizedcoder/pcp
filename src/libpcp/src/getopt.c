@@ -638,7 +638,7 @@ __pmAddOptHostFile(pmOptions *opts, char *arg)
 
 		while (isspace((int)*p) && *p != '\n')
 		    p++;
-		if (*p == '\n' || *p == '#')
+		if (*p == '\0' || *p == '\n' || *p == '#')
 		    continue;
 		if (opts->nhosts > 0 && !(opts->flags & PM_OPTFLAG_MULTI)) {
 		    pmprintf("%s: too many hosts requested: %s\n", pmGetProgname(), arg);
@@ -647,7 +647,7 @@ __pmAddOptHostFile(pmOptions *opts, char *arg)
 		}
 		host = p;
 		length = 0;
-		while (*p != '\n' && *p != '#' && !isspace((int)*p)) {
+		while (*p != '\0' && *p != '\n' && *p != '#' && !isspace((int)*p)) {
 		    length++;
 		    p++;
 		}

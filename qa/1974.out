@@ -1,0 +1,21 @@
+QA output created by 1974
+
+== hosts file: foo.bar.com
+    nhosts: 1
+    hosts: foo.bar.com
+
+== hosts file: foo.bar.com\nacme.com
+    nhosts: 2
+    hosts: foo.bar.com,acme.com
+
+== hosts file: averyverylonghostname.example.com\nacme.com
+    nhosts: 2
+    hosts: averyverylonghostname.example.com,acme.com
+
+== hosts file: foo.bar.com\n   
+    nhosts: 1
+    hosts: foo.bar.com
+
+== hosts file: foo.bar.com\nacme.com\n
+    nhosts: 2
+    hosts: foo.bar.com,acme.com
