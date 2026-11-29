@@ -1,0 +1,91 @@
+QA output created by 1910
+
+pmParseHostSpec("host@", ...)
+pmParseHostSpec error:
+host@
+     ^ -- missing host name
+
+
+pmParseHostAttrsSpec("host@", ...)
+pmParseHostAttrsSpec error:
+host@
+     ^ -- missing host name
+
+
+pmParseHostSpec("host:44321@", ...)
+pmParseHostSpec error:
+host:44321@
+           ^ -- missing host name
+
+
+pmParseHostAttrsSpec("host:44321@", ...)
+pmParseHostAttrsSpec error:
+host:44321@
+           ^ -- missing host name
+
+
+pmParseHostSpec("[]:44321", ...)
+pmParseHostSpec error:
+[]:44321
+ ^ -- missing host name
+
+
+pmParseHostAttrsSpec("[]:44321", ...)
+pmParseHostAttrsSpec error:
+[]:44321
+ ^ -- missing host name
+
+
+pmParseHostSpec("a@:1", ...)
+pmParseHostSpec error:
+a@:1
+  ^ -- missing host name
+
+
+pmParseHostAttrsSpec("a@:1", ...)
+pmParseHostAttrsSpec error:
+a@:1
+  ^ -- missing host name
+
+
+pmParseHostSpec("a@@b", ...)
+pmParseHostSpec error:
+a@@b
+  ^ -- missing host name
+
+
+pmParseHostAttrsSpec("a@@b", ...)
+pmParseHostAttrsSpec error:
+a@@b
+  ^ -- missing host name
+
+
+pmParseHostSpec("a@[]", ...)
+pmParseHostSpec error:
+a@[]
+   ^ -- missing host name
+
+
+pmParseHostAttrsSpec("a@[]", ...)
+pmParseHostAttrsSpec error:
+a@[]
+   ^ -- missing host name
+
+
+pmParseHostSpec("nas1.servers.com:44321@firewall.servers.com", ...)
+host[0]: "nas1.servers.com" port: 44321
+host[1]: "firewall.servers.com"
+pmUnparseHostSpec("nas1.servers.com:44321@firewall.servers.com") -> "nas1.servers.com:44321@firewall.servers.com"
+
+pmParseHostAttrsSpec("nas1.servers.com:44321@firewall.servers.com", ...)
+host[0]: "nas1.servers.com" port: 44321
+host[1]: "firewall.servers.com"
+pmUnparseHostAttrsSpec("nas1.servers.com:44321@firewall.servers.com") -> "nas1.servers.com:44321@firewall.servers.com"
+
+pmParseHostSpec("[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321", ...)
+host[0]: "fda4:caa0:9105:6d00:c06b:922:fae:9423" port: 44321
+pmUnparseHostSpec("[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321") -> "[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321"
+
+pmParseHostAttrsSpec("[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321", ...)
+host[0]: "fda4:caa0:9105:6d00:c06b:922:fae:9423" port: 44321
+pmUnparseHostAttrsSpec("[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321") -> "[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321"
