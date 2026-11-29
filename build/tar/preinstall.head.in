@@ -32,6 +32,7 @@ then
     MKDIR="echo + mkdir"
     SYSTEMCTL="echo + systemctl"
     RC_UPDATE="echo + rc-update"
+    SYSRC="echo + sysrc"
     KILL="echo + kill"
 else
     show_me=false
@@ -40,6 +41,7 @@ else
     MKDIR=mkdir
     SYSTEMCTL=systemctl
     RC_UPDATE=rc-update
+    SYSRC=sysrc
     KILL=kill
 fi
 
