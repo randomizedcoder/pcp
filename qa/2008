@@ -53,6 +53,13 @@ echo
 echo "=== multiple invalid keys with mixed value types ==="
 src/parselabels '{"bad-1":{"x":1},"good":"yes","bad-2":[1,2],"also":"ok"}'
 
+echo
+echo "=== NUL bytes after a literal, from stdin ==="
+printf '{"a":false}' | src/parselabels - 2>&1
+printf '{"a":false\0\0}' | src/parselabels - 2>&1
+printf '{"a":true\0}' | src/parselabels - 2>&1
+printf '{"a":null\0\0\0}' | src/parselabels - 2>&1
+
 # success, all done
 status=0
 exit

@@ -54,3 +54,14 @@ Parser input: {"bad-1":{"x":1},"good":"yes","bad-2":[1,2],"also":"ok"}
 Parsed {"good":"yes","also":"ok"} labels (len=26) with 2 labels:
 [0] also="ok"
 [1] good="yes"
+
+=== NUL bytes after a literal, from stdin ===
+Parser input: 11 bytes from stdin
+Parsed {"a":false} labels (len=11) with 1 labels:
+[0] a=false
+Parser input: 13 bytes from stdin
+__pmParseLabelSet failed: Invalid argument
+Parser input: 11 bytes from stdin
+__pmParseLabelSet failed: Invalid argument
+Parser input: 13 bytes from stdin
+__pmParseLabelSet failed: Invalid argument
