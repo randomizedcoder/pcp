@@ -12,6 +12,7 @@
 **  This code is in the public domain and has no copyright.
 */
 #include <ctype.h>
+#include <limits.h>
 #include "pmapi.h"
 #include "libpcp.h"
 #include "internal.h"
@@ -754,8 +755,12 @@ yylex(union YYSTYPE *lvalp, PARSER *lp)
 	    }
 	    else
 		sign = 0;
-	    for (lvalp->Number = 0; isdigit((int)(c = *lp->yyInput++)); )
-		lvalp->Number = 10 * lvalp->Number + c - '0';
+	    for (lvalp->Number = 0; isdigit((int)(c = *lp->yyInput++)); ) {
+		/* too big for a long long, '?' gives a syntax error */
+		if (lvalp->Number > (LLONG_MAX - (c - '0')) / 10)
+		    return '?';
+		lvalp->Number = 10 * lvalp->Number + (c - '0');
+	    }
 	    lp->yyInput--;
 	    if (sign < 0)
 		lvalp->Number = -lvalp->Number;

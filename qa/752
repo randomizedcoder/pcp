@@ -117,6 +117,17 @@ else
     sed -e "/first $today/s/$(date '+%Y-%m-%d' -d "$today") ..:..:../first $TODAY/"
 fi
 
+# numbers too big for a long long (used to wrap to a negative year);
+# rtimetest parses each term 3 ways and prints stale results after a
+# parse error, so keep the good #1 results and each error once
+echo
+src/rtimetest '@ 1000000000 sec' '@ 9223372036854775808 sec' '@ 10000000000000000000 sec' 2>&1 \
+| $PCP_AWK_PROG '
+/^: /		{ stale = 1; next }
+/^#1 / && !stale	{ print }
+/^ \^ -- /	{ err = prev "\n" $0; if (!(err in seen)) { seen[err] = 1; print err } }
+		{ prev = $0; stale = 0 }'
+
 unset TZ
 pmval -Z 'America/Los_Angeles' -S '1998-8-6 02:00:00' sample.bin -a archives/ok-foo
 pmval -Z 'America/New_York' -S '1998-8-6 02:00:00' sample.bin -a archives/ok-foo
