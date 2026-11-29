@@ -277,3 +277,21 @@ pmParseMetricSpec Error:
 metric["ends in backslash\
                           ^ -- closing " and ] expected
 
+
+pmParseMetricSpec("", 0, "default_host", ...)
+pmParseMetricSpec Error:
+
+^ -- performance metric name expected
+
+
+pmParseMetricSpec("   ", 0, "default_host", ...)
+pmParseMetricSpec Error:
+   
+   ^ -- performance metric name expected
+
+
+pmParseMetricSpec("[inst]", 0, "default_host", ...)
+pmParseMetricSpec Error:
+[inst]
+^ -- performance metric name expected
+

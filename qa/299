@@ -101,6 +101,15 @@ echo
 src/parsemetricspec 'metric["noclosing]"' 0 default_host
 echo
 src/parsemetricspec 'metric["ends in backslash\' 0 default_host
+# empty, blank and instance-only specs: the scan used to step before
+# the start of the spec; only -fsanitize=undefined shows that, here
+# they just check the error path
+echo
+src/parsemetricspec '' 0 default_host
+echo
+src/parsemetricspec '   ' 0 default_host
+echo
+src/parsemetricspec '[inst]' 0 default_host
 
 # success, all done
 status=0

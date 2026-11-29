@@ -110,8 +110,10 @@ pmParseMetricSpec(
      * backwards for first ':' or '/'
      */
     mark = index(scan, (int)'[');
-    if (mark == NULL) mark = &scan[strlen(scan)-1];
-    while (mark >= scan) {
+    /* start at the end (the NUL), so an empty spec is safe */
+    if (mark == NULL) mark = &scan[strlen(scan)];
+    while (mark > scan) {
+	mark--;
 	if (*mark == ':') {
 	    h_start = scan;
 	    h_end = mark-1;
@@ -136,7 +138,6 @@ pmParseMetricSpec(
 	    scan = mark+1;
 	    break;
 	}
-	mark--;
     }
 
     while (isspace((int)*scan))
