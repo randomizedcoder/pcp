@@ -452,8 +452,12 @@ parseHostSpec(
 	if (*next == ':' || *next == '@' || *next == '\0' || *next == '/' || *next == '?') {
 	    if (s == *position)
 		break;
-	    else if (s == start)
-		continue;
+	    else if (s == start) {
+		/* empty host name, e.g. "host@", "a@:1" or "[]" */
+		hostError(spec, s, "missing host name", errmsg);
+		sts = PM_ERR_GENERIC;
+		goto fail;
+	    }
 	    hsp = hostAdd(hsp, &nhosts, start, s - start);
 	    if (hsp == NULL) {
 		sts = -ENOMEM;
