@@ -1118,11 +1118,11 @@ mmv_fetchCallBack(pmdaMetric *mdesc, unsigned int inst, pmAtomValue *atom)
 	    }
 	    case MMV_TYPE_STRING: {
 		offset = v->extra;
-		if (s->len < offset + sizeof(MMV_STRINGMAX)) {
+		if (s->len < offset + sizeof(mmv_disk_string_t)) {
 		    pmNotifyErr(LOG_ERR, "%s: %s:"
 			    " bad string value offset: %"PRIu64" < %"PRIu64,
 			    ap->prefix, s->name, s->len,
-			    offset + sizeof(MMV_STRINGMAX));
+			    offset + sizeof(mmv_disk_string_t));
 		    return PM_ERR_GENERIC;
 		}
 		str = (mmv_disk_string_t *)((char *)s->addr + offset);
