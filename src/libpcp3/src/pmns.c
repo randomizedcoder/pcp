@@ -496,7 +496,7 @@ err(char *s)
 	pmprintf("    %s", linebuf);
 	for (p = linebuf; *p; p++)
 	    ;
-	if (p[-1] != '\n')
+	if (p == linebuf || p[-1] != '\n')
 	    pmprintf("\n");
 	if (linep) {
 	    p = linebuf;
@@ -625,7 +625,9 @@ lex(int reset)
 		}
 		else if (*p == ':') {
 		    if (inspace) {
-			q--;
+			/* drop the white space before the colon, if any was kept */
+			if (q > linebuf && isspace((int)q[-1]))
+			    q--;
 			inspace = 0;
 		    }
 		    *q++ = *p;
@@ -635,7 +637,7 @@ lex(int reset)
 		    inspace = 0;
 		}
 	    }
-	    if (p[-1] != '\n') {
+	    if (p == linebuf || p[-1] != '\n') {
 		err("Absurdly long line, cannot recover");
 		return PM_ERR_PMNS;
 	    }
@@ -662,7 +664,7 @@ lex(int reset)
 
     linep = lp;
     tp = tokbuf;
-    while (!isspace((int)*lp))
+    while (*lp && !isspace((int)*lp))
 	*tp++ = *lp++;
     *tp = '\0';
 
