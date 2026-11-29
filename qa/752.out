@@ -182,6 +182,13 @@ These time terms for a specific day are relative to the current time.
 #1 "last saturday"                  last SATURDAY
 #2 "last saturday"                  last SATURDAY
 #3 "last saturday"                  2014-01-27 11:28:50
+
+#1 __pmtimevalParse #2 pmParseTimeWindow/Start #3 pmParseTimeWindow/End.
+#1 "@ 1000000000 sec"               2045-09-26 16:55:30
+ 9223372036854775808 sec
+ ^ -- unexpected value
+ 10000000000000000000 sec
+ ^ -- unexpected value
 Note: timezone set to "TZ=America/Los_Angeles"
 
 metric:    sample.bin
