@@ -1,0 +1,70 @@
+QA output created by 1960
+
+== root {\n\ta\t1:2:3\n}\n
+a PMID: 1.2.3
+
+== root {\n  a  1 : 2 :\t3\n}\n
+a PMID: 1.2.3
+
+== root {\n\ta\n:1:2:3\n}\n
+[TMP.pmns:3] Error Parsing ASCII PMNS: Illegal PMID
+    :1:2:3
+    ^
+[TMP.pmns:3] Error Parsing ASCII PMNS: Expected NAME, PMID or }
+    ^
+    ^
+pminfo: Cannot load namespace from "TMP.pmns": Problems parsing PMNS definitions
+
+== root {\n\ta\n\t:1:2:3\n}\n
+[TMP.pmns:3] Error Parsing ASCII PMNS: Illegal PMID
+    :1:2:3
+    ^
+[TMP.pmns:3] Error Parsing ASCII PMNS: Expected NAME, PMID or }
+    ^
+    ^
+pminfo: Cannot load namespace from "TMP.pmns": Problems parsing PMNS definitions
+
+== root {\n  :\n}\n
+[TMP.pmns:2] Error Parsing ASCII PMNS: Illegal PMID
+    :
+    ^
+[TMP.pmns:2] Error Parsing ASCII PMNS: Expected NAME or }
+    ^
+    ^
+pminfo: Cannot load namespace from "TMP.pmns": Problems parsing PMNS definitions
+
+==  :\n
+[TMP.pmns:1] Error Parsing ASCII PMNS: Illegal PMID
+    :
+    ^
+[TMP.pmns:1] Error Parsing ASCII PMNS: Expected NAME or PATH
+    ^
+    ^
+pminfo: Cannot load namespace from "TMP.pmns": Problems parsing PMNS definitions
+
+== root {\n\ta\t1: :2:3\n}\n
+[TMP.pmns:2] Error Parsing ASCII PMNS: Illegal PMID
+    a	1::2:3
+     	^
+[TMP.pmns:2] Error Parsing ASCII PMNS: Expected NAME, PMID or }
+     	^
+     	^
+pminfo: Cannot load namespace from "TMP.pmns": Problems parsing PMNS definitions
+
+== root {\n\ta\t1:2:\n}\n
+[TMP.pmns:2] Error Parsing ASCII PMNS: Illegal PMID
+    a	1:2:
+     	^
+[TMP.pmns:2] Error Parsing ASCII PMNS: Expected NAME, PMID or }
+     	^
+     	^
+pminfo: Cannot load namespace from "TMP.pmns": Problems parsing PMNS definitions
+
+== :\n
+[TMP.pmns:1] Error Parsing ASCII PMNS: Illegal PMID
+    :
+    ^
+[TMP.pmns:1] Error Parsing ASCII PMNS: Expected NAME or PATH
+    ^
+    ^
+pminfo: Cannot load namespace from "TMP.pmns": Problems parsing PMNS definitions
