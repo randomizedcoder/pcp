@@ -2413,6 +2413,8 @@ suse
 1966 derive local valgrind
 1970 pmda.bpf local
 1973 pcp zoneinfo python local
+1974 libpcp getopt local
+1975 libpcp getopt local valgrind
 1976 pmda.openmetrics python local
 1977 pcp2opentelemetry python local
 1978 atop local pmlogrewrite

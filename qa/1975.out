@@ -1,0 +1,67 @@
+QA output created by 1975
+QA output created by 1974 --valgrind
+
+== hosts file: foo.bar.com
+=== std out ===
+    nhosts: 1
+    hosts: foo.bar.com
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/getoptions -H TMP.hosts
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+== hosts file: foo.bar.com\nacme.com
+=== std out ===
+    nhosts: 2
+    hosts: foo.bar.com,acme.com
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/getoptions -H TMP.hosts
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+== hosts file: averyverylonghostname.example.com\nacme.com
+=== std out ===
+    nhosts: 2
+    hosts: averyverylonghostname.example.com,acme.com
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/getoptions -H TMP.hosts
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+== hosts file: foo.bar.com\n   
+=== std out ===
+    nhosts: 1
+    hosts: foo.bar.com
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/getoptions -H TMP.hosts
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+== hosts file: foo.bar.com\nacme.com\n
+=== std out ===
+    nhosts: 2
+    hosts: foo.bar.com,acme.com
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/getoptions -H TMP.hosts
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
