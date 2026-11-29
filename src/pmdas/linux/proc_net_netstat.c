@@ -575,7 +575,7 @@ get_fields(netstat_fields_t *fields, char *header, char *buffer)
      * kernel - but may be out-of-order for older kernels).
      */
     strtok(buffer, " ");
-    for (i = j = 0; j <= count; j++) {
+    for (i = j = 0; j < count; j++) {
         if ((p = strtok(NULL, " \n")) == NULL)
             break;
 	if (fields[i].field == NULL)
