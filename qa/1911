@@ -1,0 +1,38 @@
+#!/bin/sh
+# PCP QA Test No. 1911
+# pmParseHostSpec and pmParseHostAttrsSpec with an empty host name
+# (host@, host:44321@, []:44321, a@:1, a@@b, a@[])
+#
+# valgrind variant, see qa/1910 for the non-valgrind variant
+#
+# check-group-include: libpcp
+#
+# Copyright (c) 2026 Dave Seddon.  All Rights Reserved.
+#
+
+seq=`basename $0`
+echo "QA output created by $seq"
+
+# get standard environment, filters and checks
+. ./common.product
+. ./common.filter
+. ./common.check
+
+_check_valgrind
+
+_cleanup()
+{
+    cd $here
+    $sudo rm -rf $tmp $tmp.*
+}
+
+status=0	# success is the default!
+$sudo rm -rf $tmp $tmp.* $seq.full
+trap "_cleanup; exit \$status" 0 1 2 3 15
+
+# real QA test starts here
+export seq
+./1910 --valgrind || status=1
+
+# success, all done
+exit

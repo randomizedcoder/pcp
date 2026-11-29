@@ -1,0 +1,236 @@
+QA output created by 1911
+QA output created by 1910 --valgrind
+
+=== std out ===
+pmParseHostSpec("host@", ...)
+pmParseHostSpec error:
+host@
+     ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostspec host@
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostAttrsSpec("host@", ...)
+pmParseHostAttrsSpec error:
+host@
+     ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostattrs host@
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostSpec("host:44321@", ...)
+pmParseHostSpec error:
+host:44321@
+           ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostspec host:44321@
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostAttrsSpec("host:44321@", ...)
+pmParseHostAttrsSpec error:
+host:44321@
+           ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostattrs host:44321@
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostSpec("[]:44321", ...)
+pmParseHostSpec error:
+[]:44321
+ ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostspec []:44321
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostAttrsSpec("[]:44321", ...)
+pmParseHostAttrsSpec error:
+[]:44321
+ ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostattrs []:44321
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostSpec("a@:1", ...)
+pmParseHostSpec error:
+a@:1
+  ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostspec a@:1
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostAttrsSpec("a@:1", ...)
+pmParseHostAttrsSpec error:
+a@:1
+  ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostattrs a@:1
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostSpec("a@@b", ...)
+pmParseHostSpec error:
+a@@b
+  ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostspec a@@b
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostAttrsSpec("a@@b", ...)
+pmParseHostAttrsSpec error:
+a@@b
+  ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostattrs a@@b
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostSpec("a@[]", ...)
+pmParseHostSpec error:
+a@[]
+   ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostspec a@[]
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostAttrsSpec("a@[]", ...)
+pmParseHostAttrsSpec error:
+a@[]
+   ^ -- missing host name
+
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostattrs a@[]
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostSpec("nas1.servers.com:44321@firewall.servers.com", ...)
+host[0]: "nas1.servers.com" port: 44321
+host[1]: "firewall.servers.com"
+pmUnparseHostSpec("nas1.servers.com:44321@firewall.servers.com") -> "nas1.servers.com:44321@firewall.servers.com"
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostspec nas1.servers.com:44321@firewall.servers.com
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostAttrsSpec("nas1.servers.com:44321@firewall.servers.com", ...)
+host[0]: "nas1.servers.com" port: 44321
+host[1]: "firewall.servers.com"
+pmUnparseHostAttrsSpec("nas1.servers.com:44321@firewall.servers.com") -> "nas1.servers.com:44321@firewall.servers.com"
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostattrs nas1.servers.com:44321@firewall.servers.com
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostSpec("[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321", ...)
+host[0]: "fda4:caa0:9105:6d00:c06b:922:fae:9423" port: 44321
+pmUnparseHostSpec("[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321") -> "[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321"
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostspec [fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
+
+=== std out ===
+pmParseHostAttrsSpec("[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321", ...)
+host[0]: "fda4:caa0:9105:6d00:c06b:922:fae:9423" port: 44321
+pmUnparseHostAttrsSpec("[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321") -> "[fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321"
+=== std err ===
+=== filtered valgrind report ===
+Memcheck, a memory error detector
+Command: src/parsehostattrs [fda4:caa0:9105:6d00:c06b:922:fae:9423]:44321
+LEAK SUMMARY:
+definitely lost: 0 bytes in 0 blocks
+indirectly lost: 0 bytes in 0 blocks
+ERROR SUMMARY: 0 errors from 0 contexts ...
