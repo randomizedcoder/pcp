@@ -1,0 +1,56 @@
+#!/bin/sh
+# PCP QA Test No. 1960
+# ASCII PMNS with a colon where the scanner does not expect one
+#
+# Copyright (c) 2026 Dave Seddon.  All Rights Reserved.
+#
+
+seq=`basename $0`
+echo "QA output created by $seq"
+
+# get standard environment, filters and checks
+. ./common.product
+. ./common.filter
+. ./common.check
+
+_cleanup()
+{
+    cd $here
+    $sudo rm -rf $tmp $tmp.*
+}
+
+status=0	# success is the default!
+trap "_cleanup; exit \$status" 0 1 2 3 15
+
+_filter()
+{
+    sed \
+	-e "s@$tmp@TMP@g" \
+	-e '/^event\.flags /d' \
+	-e '/^event\.missed /d' \
+    # end
+}
+
+# real QA test starts here
+
+# printf, so tabs can be in the PMNS (a NUL byte is no use here,
+# pmcpp drops it before the PMNS scanner sees it)
+for pmns in 'root {\n\ta\t1:2:3\n}\n' \
+	'root {\n  a  1 : 2 :\t3\n}\n' \
+	'root {\n\ta\n:1:2:3\n}\n' \
+	'root {\n\ta\n\t:1:2:3\n}\n' \
+	'root {\n  :\n}\n' \
+	' :\n' \
+	'root {\n\ta\t1: :2:3\n}\n' \
+	'root {\n\ta\t1:2:\n}\n' \
+	':\n'
+do
+    echo
+    printf "== %s\n" "$pmns"
+    printf "%b" "$pmns" >$tmp.pmns
+    pminfo -n $tmp.pmns -m 2>&1
+done \
+| _filter
+
+# success, all done
+exit
