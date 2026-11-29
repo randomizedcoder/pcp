@@ -1837,7 +1837,7 @@ sysprt_NUMANR(struct sstat *sstat, extraparam *as, int badness, int *color)
 {
 	static char buf[16];
 	*color = -1;
-	pmprintf(buf, sizeof buf, "numanode%04d", as->index);
+	pmsprintf(buf, sizeof buf, "numanode%04d", as->index);
 	return buf;
 }
 
